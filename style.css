@@ -75,3 +75,8 @@
     background: #cbd5e1;
     border-radius: 10px;
 }
+
+/* Selettore lingua */
+.lang-btn { color: rgb(255 255 255 / 70%); border: 1px solid transparent; }
+.lang-btn:hover { color: #fff; border-color: rgb(255 255 255 / 40%); }
+.lang-btn[aria-pressed="true"] { color: #041627; background: #fb923c; }

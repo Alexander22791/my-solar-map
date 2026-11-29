@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>OutofTheGrid Solar Map | Map Dashboard</title>
+    <title>Solar Map | OutOfTheGrid – Quanti pannelli solari ti servono</title>
+    <meta id="meta-desc" name="description" content="Calcola quanti pannelli solari ti servono nella tua città, con i dati reali di irraggiamento.">
     <link rel="stylesheet" href="./tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet"/>
@@ -18,27 +19,32 @@
             </div>
             <h1 class="text-2xl font-bold tracking-tighter">Solar Map</h1>
         </div>
+        <nav id="lang-switch" class="flex items-center gap-1" aria-label="Lingua / Language / Idioma">
+            <button type="button" data-lang="it" lang="it" class="lang-btn px-2 py-1 rounded text-xs font-bold">IT</button>
+            <button type="button" data-lang="en" lang="en" class="lang-btn px-2 py-1 rounded text-xs font-bold">EN</button>
+            <button type="button" data-lang="es" lang="es" class="lang-btn px-2 py-1 rounded text-xs font-bold">ES</button>
+        </nav>
     </header>
 
     <div class="flex h-screen pt-16">
         <aside class="h-full w-80 flex flex-col bg-[#f2f4f5] z-40 relative shadow-xl border-r border-slate-200">
             <div class="flex flex-col py-6 gap-2">
                 <div class="px-6 mb-4">
-                    <h2 class="text-lg font-bold text-[#041627]">Project Solar Map</h2>
-                    <p class="text-xs text-slate-500 uppercase tracking-widest">Analysis Engine</p>
+                    <h2 data-i18n="title" class="text-lg font-bold text-[#041627]">Calcolo impianto solare</h2>
+                    <p data-i18n="subtitle" class="text-xs text-slate-500 uppercase tracking-widest">Dati reali della tua città</p>
                 </div>
             </div>
 
             <div class="flex-1 px-6 overflow-y-auto custom-scrollbar">
                 <div class="space-y-5">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-bold text-primary opacity-60 uppercase">Current Region</h3>
-                        <span id="city-name" class="px-2 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded tracking-wider">SELECT CITY</span>
+                        <h3 data-i18n="region" class="text-xs font-bold text-primary opacity-60 uppercase">Località</h3>
+                        <span id="city-name" class="px-2 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded tracking-wider">SCEGLI UNA CITTÀ</span>
                     </div>
                     
                     <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-orange-400 space-y-4">
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Daily Target (Net)</p>
+                            <p data-i18n="target" class="text-[10px] font-bold text-slate-400 uppercase mb-2">Energia da produrre al giorno</p>
                             <select id="target-kwh" class="w-full p-2 text-sm font-bold bg-slate-50 border-none rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
                                 <option value="3">3 kWh</option>
                                 <option value="5">5 kWh</option>
@@ -48,59 +54,66 @@
                         </div>
                         
                         <div>
-                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Dimensionamento per:</p>
+                            <p data-i18n="strategy" class="text-[10px] font-bold text-slate-400 uppercase mb-2">Dimensionamento per:</p>
                             <select id="calc-strategy" class="w-full p-2 text-xs font-medium bg-slate-100 border-none rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
-                                <option value="annual">Media Annuale (Standard)</option>
-                                <option value="winter">Copertura Dicembre (Invernale)</option>
+                                <option value="annual" data-i18n="optAnnual">Media Annuale (Standard)</option>
+                                <option value="winter" data-i18n="optWinter">Copertura Dicembre (Invernale)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="p-4 bg-white rounded-xl shadow-sm border-l-4 border-blue-400">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Local Irradiance</p>
+                        <p data-i18n="irradiance" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Sole medio al giorno</p>
                         <div class="flex items-baseline gap-1">
                             <span id="irradiance-val" class="text-2xl font-bold text-primary">--</span>
-                            <span class="text-xs text-slate-500">kWh/m²</span>
+                            <span data-i18n="irrUnit" class="text-xs text-slate-500">kWh/m² al giorno</span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div class="p-4 bg-white rounded-xl shadow-sm">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Peak Power</p>
+                            <p data-i18n="peak" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Potenza impianto</p>
                             <span id="peak-power-val" class="text-lg font-bold text-primary">--</span>
                             <span class="text-[10px] text-slate-500 ml-1">kWp</span>
                         </div>
                         <div class="p-4 bg-white rounded-xl shadow-sm">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Panels</p>
+                            <p data-i18n="panels" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Pannelli</p>
                             <span id="panels-count" class="text-lg font-bold text-primary">--</span>
-                            <span class="text-[10px] text-slate-500 ml-1">Units</span>
+                            <span data-i18n="panelsUnit" class="text-[10px] text-slate-500 ml-1">da 400 W</span>
                         </div>
                     </div>
 
                     <div class="p-4 bg-[#041627] rounded-xl shadow-lg text-white">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-3">Seasonal Variation</p>
+                        <p data-i18n="seasonal" class="text-[10px] font-bold text-slate-400 uppercase mb-3">Estate e inverno</p>
                         <div class="space-y-2">
                             <div class="flex justify-between text-xs items-center">
-                                <span class="opacity-70">Giugno (Max)</span>
+                                <span data-i18n="june" class="opacity-70">Giugno (Max)</span>
                                 <span id="june-val" class="font-bold text-orange-400 text-sm">--</span>
                             </div>
                             <div class="flex justify-between text-xs items-center mt-2">
-                                <span class="opacity-70">Dicembre (Min)</span>
+                                <span data-i18n="dec" class="opacity-70">Dicembre (Min)</span>
                                 <span id="dec-val" class="font-bold text-blue-400 text-sm">--</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="p-4 bg-white rounded-xl shadow-sm border border-slate-200">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Consiglio Tecnico</p>
+                        <p data-i18n="tech" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Consiglio Tecnico</p>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs text-slate-600">Inclinazione (Tilt):</span>
+                            <span data-i18n="tilt" class="text-xs text-slate-600">Inclinazione consigliata:</span>
                             <span id="tilt-val" class="text-sm font-bold text-primary">--°</span>
                         </div>
                     </div>
 
+                    <div id="community-cta" hidden class="p-4 bg-emerald-50 rounded-xl shadow-sm border border-emerald-200 space-y-3">
+                        <p data-i18n="ctaTitle" class="text-sm font-bold text-[#041627]">Vuoi realizzarlo davvero?</p>
+                        <p data-i18n="ctaText" class="text-xs text-slate-600 leading-relaxed">Nella community di OutOfTheGrid trovi chi ha già un impianto, i negozi e gli installatori della tua zona e persone con cui confrontarti.</p>
+                        <a href="https://app.outofthegrid.it/?utm_source=solar-map" target="_blank" rel="noopener" data-i18n="ctaBtn" class="block w-full py-2 text-center bg-emerald-700 text-white rounded-lg font-bold text-xs hover:bg-emerald-800 transition-all">Entra nella community</a>
+                        <p class="text-[11px] text-slate-500 leading-relaxed"><span data-i18n="ctaNotePre">La community sta partendo da Cagliari. Sei di un'altra città?</span> <a href="https://outofthegrid.it/#newsletter-title" target="_top" data-i18n="ctaLink" class="font-bold text-emerald-800 underline">Iscriviti alla newsletter</a> <span data-i18n="ctaNotePost">per sapere quando arriva da te.</span></p>
+                    </div>
+
                     <div class="pt-2">
-                        <h3 class="text-[10px] font-bold text-slate-400 uppercase mb-2">Recent History</h3>
+                        <h3 data-i18n="history" class="text-[10px] font-bold text-slate-400 uppercase mb-2">Ricerche recenti</h3>
                         <div id="history-list" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
@@ -108,9 +121,9 @@
 
             <div class="p-6 mt-auto border-t border-slate-200 space-y-4 bg-white/50">
                 <div>
-                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Cerca Località</p>
+                    <p data-i18n="search" class="text-[10px] font-bold text-slate-400 uppercase mb-2">Cerca Località</p>
                     <div class="flex gap-2">
-                        <input type="text" id="city-input" placeholder="Es. Cagliari, Roma..." 
+                        <input type="text" id="city-input" placeholder="Es. Cagliari, Roma..." data-i18n-placeholder="placeholder" aria-label="Città" 
                             class="flex-1 p-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-400 outline-none">
                         <button id="calc-btn" class="p-2 bg-[#041627] text-white rounded-lg hover:bg-slate-800 transition-all">
                             <span class="material-symbols-outlined">search</span>
@@ -121,7 +134,7 @@
 
                 <button id="download-report" class="w-full py-2 border-2 border-[#041627] text-[#041627] rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-[#041627] hover:text-white transition-all">
                     <span class="material-symbols-outlined text-sm">download</span>
-                    Download Report (.txt)
+                    <span data-i18n="download">Scarica il report (.txt)</span>
                 </button>
             </div>
         </aside>
